@@ -16,7 +16,7 @@ import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, Trash2, Plus, LogOut } from "lucide-react";
+import { Loader2, Trash2, Plus, LogOut, Star } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Admin() {
