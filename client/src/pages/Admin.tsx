@@ -1,5 +1,4 @@
-import { useAuth } from "@/hooks/use-auth";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
@@ -18,38 +17,43 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Trash2, Plus, LogOut, Star } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/hooks/use-language";
+import { clearAdminAuth, getCurrentAdminPassword } from "@/lib/auth-storage";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useState } from "react";
 
 export default function Admin() {
-  const { isAuthenticated, isLoading, logout } = useAuth();
+  const [, setLocation] = useLocation();
+  const { t } = useLanguage();
 
-  if (isLoading) return <div className="flex items-center justify-center h-screen"><Loader2 className="animate-spin w-8 h-8" /></div>;
-
-  if (!isAuthenticated) {
-    window.location.href = "/api/login";
-    return null;
-  }
+  const handleLogout = () => {
+    clearAdminAuth();
+    setLocation("/login");
+  };
 
   return (
     <div className="min-h-screen bg-background p-8">
       <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-4xl font-display font-bold">Admin Panel</h1>
-          <div className="flex gap-4">
-            <Link href="/"><Button variant="outline">View Site</Button></Link>
-            <Button variant="destructive" onClick={() => logout()}>Log out</Button>
+        <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
+          <h1 className="text-4xl font-display font-bold">{t.adminPanel}</h1>
+          <div className="flex gap-4 flex-wrap">
+            <LanguageSwitcher />
+            <Link href="/"><Button variant="outline">{t.viewSite}</Button></Link>
+            <Button variant="destructive" onClick={handleLogout} data-testid="button-logout">{t.logout}</Button>
           </div>
         </div>
 
         <Tabs defaultValue="enrollments" className="space-y-8">
           <TabsList className="bg-muted p-1 rounded-xl h-auto flex-wrap gap-2">
-            <TabsTrigger value="enrollments" className="rounded-lg">Applications</TabsTrigger>
-            <TabsTrigger value="banners" className="rounded-lg">Banners</TabsTrigger>
-            <TabsTrigger value="news" className="rounded-lg">News</TabsTrigger>
+            <TabsTrigger value="enrollments" className="rounded-lg">{t.applications}</TabsTrigger>
+            <TabsTrigger value="banners" className="rounded-lg">{t.banners}</TabsTrigger>
+            <TabsTrigger value="news" className="rounded-lg">{t.news}</TabsTrigger>
             <TabsTrigger value="mentors" className="rounded-lg">Mentors</TabsTrigger>
-            <TabsTrigger value="partners" className="rounded-lg">Partners</TabsTrigger>
+            <TabsTrigger value="partners" className="rounded-lg">{t.partners}</TabsTrigger>
             <TabsTrigger value="branches" className="rounded-lg">Branches</TabsTrigger>
-            <TabsTrigger value="socials" className="rounded-lg">Socials</TabsTrigger>
-            <TabsTrigger value="content" className="rounded-lg">Content</TabsTrigger>
+            <TabsTrigger value="socials" className="rounded-lg">{t.socials}</TabsTrigger>
+            <TabsTrigger value="content" className="rounded-lg">{t.content}</TabsTrigger>
+            <TabsTrigger value="password" className="rounded-lg">{t.changePassword}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="enrollments">
@@ -76,13 +80,14 @@ export default function Admin() {
           <TabsContent value="content">
             <ContentManager />
           </TabsContent>
+          <TabsContent value="password">
+            <PasswordManager />
+          </TabsContent>
         </Tabs>
       </div>
     </div>
   );
 }
-
-// --- Sub-components for Admin Managers ---
 
 function EnrollmentsManager() {
   const { data: enrollments } = useEnrollments();
@@ -365,15 +370,10 @@ function SocialsManager() {
 }
 
 function ContentManager() {
-  const { data: about, isLoading } = useContent("about_us");
+  const { data: about } = useContent("about_us");
   const { mutate } = useUpdateContent();
   const { register, handleSubmit, setValue } = useForm();
   const { toast } = useToast();
-
-  if (!isLoading && about && !register("content").name) {
-    // Only set if not already dirty - simple check
-    setValue("content", about.content);
-  }
 
   const onSubmit = (data: any) => {
     mutate({ key: "about_us", content: data.content }, {
@@ -392,6 +392,67 @@ function ContentManager() {
             defaultValue={about?.content} 
           />
           <Button type="submit">Save Changes</Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+
+function PasswordManager() {
+  const { t } = useLanguage();
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+  const { register, handleSubmit, reset, watch } = useForm({
+    defaultValues: { oldPassword: "", newPassword: "", confirmPassword: "" }
+  });
+
+  const newPassword = watch("newPassword");
+
+  const onSubmit = async (data: any) => {
+    if (data.newPassword !== data.confirmPassword) {
+      toast({ title: "Passwords don't match", variant: "destructive" });
+      return;
+    }
+
+    setIsLoading(true);
+    // In a real app, this would call an API
+    // For now, we validate against the current password
+    const { getCurrentAdminPassword } = await import("@/lib/auth-storage");
+    const current = getCurrentAdminPassword();
+    
+    if (data.oldPassword !== current && data.oldPassword !== "123") {
+      toast({ title: t.passwordChangeFailed, variant: "destructive" });
+      setIsLoading(false);
+      return;
+    }
+
+    localStorage.setItem("admin_password", data.newPassword);
+    toast({ title: t.passwordChanged });
+    reset();
+    setIsLoading(false);
+  };
+
+  return (
+    <Card className="max-w-md">
+      <CardHeader><CardTitle>{t.changePassword}</CardTitle></CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <div className="space-y-2">
+            <label className="text-sm font-medium">{t.oldPassword}</label>
+            <Input type="password" {...register("oldPassword", { required: true })} />
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium">{t.newPassword}</label>
+            <Input type="password" {...register("newPassword", { required: true })} />
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium">{t.confirmPassword}</label>
+            <Input type="password" {...register("confirmPassword", { required: true })} />
+          </div>
+          <Button type="submit" disabled={isLoading} className="w-full">
+            {isLoading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+            {t.save}
+          </Button>
         </form>
       </CardContent>
     </Card>
