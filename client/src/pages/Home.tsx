@@ -15,6 +15,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { useForm } from "react-hook-form";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/hooks/use-language";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
@@ -23,6 +24,7 @@ import { useState } from "react";
 
 function Hero() {
   const { data: banners } = useBanners();
+  const { t } = useLanguage();
   const [emblaRef] = useEmblaCarousel({ loop: true }, [Autoplay({ delay: 5000 })]);
 
   return (
@@ -38,20 +40,20 @@ function Hero() {
           transition={{ duration: 0.6 }}
         >
           <div className="inline-block px-4 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-primary font-medium text-sm mb-6">
-            🚀 Enrolling for Fall 2024
+            {t.enrolling}
           </div>
           <h1 className="text-5xl md:text-7xl font-display font-bold leading-[1.1] mb-6 text-foreground">
-            Master the <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Future</span> of Tech
+            {t.masterTech} <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Tech</span>
           </h1>
           <p className="text-lg text-muted-foreground mb-8 max-w-lg leading-relaxed">
-            Join the most advanced training center. Expert mentors, cutting-edge curriculum, and a community that pushes you forward.
+            {t.heroDescription}
           </p>
           <div className="flex flex-wrap gap-4">
             <Button size="lg" className="rounded-full px-8 h-12 text-base shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all">
-              Start Learning
+              {t.startLearning}
             </Button>
             <Button variant="outline" size="lg" className="rounded-full px-8 h-12 text-base backdrop-blur-sm bg-background/50">
-              View Courses
+              {t.viewCourses}
             </Button>
           </div>
         </motion.div>
@@ -87,6 +89,7 @@ function Hero() {
 
 function Partners() {
   const { data: partners } = usePartners();
+  const { t } = useLanguage();
   const [emblaRef] = useEmblaCarousel({ loop: true, align: "start" }, [Autoplay({ delay: 2000, stopOnInteraction: false })]);
 
   if (!partners || partners.length === 0) return null;
@@ -94,7 +97,7 @@ function Partners() {
   return (
     <section className="py-12 border-y border-border/50 bg-background/50 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4">
-        <p className="text-center text-sm font-medium text-muted-foreground mb-8 uppercase tracking-widest">Trusted by Industry Leaders</p>
+        <p className="text-center text-sm font-medium text-muted-foreground mb-8 uppercase tracking-widest">{t.trustedByLeaders}</p>
         <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex gap-12 items-center">
             {partners.map((partner) => (
@@ -112,13 +115,14 @@ function Partners() {
 
 function About() {
   const { data: content } = useContent("about_us");
+  const { t } = useLanguage();
 
   return (
     <section id="about" className="py-24 px-4 bg-muted/30">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl md:text-5xl font-display font-bold mb-8">About Us</h2>
+        <h2 className="text-3xl md:text-5xl font-display font-bold mb-8">{t.aboutUs}</h2>
         <GlassCard className="text-lg md:text-xl leading-relaxed text-muted-foreground">
-          {content?.content || "We are dedicated to providing the best education in technology. Our mission is to bridge the gap between academic knowledge and industry requirements."}
+          {content?.content || t.aboutDescription}
         </GlassCard>
       </div>
     </section>
@@ -129,14 +133,15 @@ function Mentors() {
   const { data: mentors } = useMentors();
   const { mutate: rate } = useRateMentor();
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [hoverRating, setHoverRating] = useState<Record<number, number>>({});
 
   return (
     <section id="mentors" className="py-24 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Meet Our Mentors</h2>
-          <p className="text-muted-foreground text-lg">Learn from the best in the industry</p>
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">{t.meetOurMentors}</h2>
+          <p className="text-muted-foreground text-lg">{t.learnFromBest}</p>
         </div>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -191,6 +196,7 @@ function Mentors() {
 
 function Branches() {
   const { data: branches } = useBranches();
+  const { t } = useLanguage();
 
   return (
     <section id="branches" className="py-24 px-4 bg-black text-white relative overflow-hidden">
@@ -198,7 +204,7 @@ function Branches() {
       <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)", backgroundSize: "32px 32px" }}></div>
       
       <div className="max-w-7xl mx-auto relative z-10">
-        <h2 className="text-3xl md:text-5xl font-display font-bold mb-16 text-center">Our Campuses</h2>
+        <h2 className="text-3xl md:text-5xl font-display font-bold mb-16 text-center">{t.ourCampuses}</h2>
         
         <div className="grid lg:grid-cols-2 gap-12">
           <div className="space-y-6">
@@ -241,11 +247,12 @@ function Branches() {
 
 function NewsSection() {
   const { data: news } = useNews();
+  const { t } = useLanguage();
 
   return (
     <section id="news" className="py-24 px-4">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl md:text-5xl font-display font-bold mb-12">Latest News</h2>
+        <h2 className="text-3xl md:text-5xl font-display font-bold mb-12">{t.news}</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {news?.map((item, idx) => (
             <GlassCard key={item.id} delay={idx * 0.1} className="p-0 overflow-hidden group">

@@ -403,58 +403,83 @@ function PasswordManager() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const { register, handleSubmit, reset, watch } = useForm({
-    defaultValues: { oldPassword: "", newPassword: "", confirmPassword: "" }
+    defaultValues: { oldPassword: "", newPassword: "", confirmPassword: "", newUsername: "" }
   });
 
   const newPassword = watch("newPassword");
 
   const onSubmit = async (data: any) => {
-    if (data.newPassword !== data.confirmPassword) {
-      toast({ title: "Passwords don't match", variant: "destructive" });
-      return;
-    }
-
     setIsLoading(true);
-    // In a real app, this would call an API
-    // For now, we validate against the current password
-    const { getCurrentAdminPassword } = await import("@/lib/auth-storage");
-    const current = getCurrentAdminPassword();
+
+    // Import functions
+    const { getStoredAdminPassword, changeAdminPassword, changeAdminUsername, setAdminAuth, getAdminAuth } = await import("@/lib/auth-storage");
+    const currentPassword = getStoredAdminPassword();
     
-    if (data.oldPassword !== current && data.oldPassword !== "123") {
+    // Validate old password
+    if (data.oldPassword !== currentPassword) {
       toast({ title: t.passwordChangeFailed, variant: "destructive" });
       setIsLoading(false);
       return;
     }
 
-    localStorage.setItem("admin_password", data.newPassword);
-    toast({ title: t.passwordChanged });
+    // Change password if new password provided
+    if (data.newPassword) {
+      if (data.newPassword !== data.confirmPassword) {
+        toast({ title: "Passwords don't match", variant: "destructive" });
+        setIsLoading(false);
+        return;
+      }
+      if (!changeAdminPassword(data.oldPassword, data.newPassword)) {
+        toast({ title: t.passwordChangeFailed, variant: "destructive" });
+        setIsLoading(false);
+        return;
+      }
+      toast({ title: t.passwordChanged });
+    }
+
+    // Change username if new username provided
+    if (data.newUsername) {
+      if (!changeAdminUsername(data.oldPassword, data.newUsername)) {
+        toast({ title: t.usernameChangeFailed, variant: "destructive" });
+        setIsLoading(false);
+        return;
+      }
+      toast({ title: t.usernameChanged });
+    }
+
     reset();
     setIsLoading(false);
   };
 
   return (
-    <Card className="max-w-md">
-      <CardHeader><CardTitle>{t.changePassword}</CardTitle></CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div className="space-y-2">
-            <label className="text-sm font-medium">{t.oldPassword}</label>
-            <Input type="password" {...register("oldPassword", { required: true })} />
-          </div>
-          <div className="space-y-2">
-            <label className="text-sm font-medium">{t.newPassword}</label>
-            <Input type="password" {...register("newPassword", { required: true })} />
-          </div>
-          <div className="space-y-2">
-            <label className="text-sm font-medium">{t.confirmPassword}</label>
-            <Input type="password" {...register("confirmPassword", { required: true })} />
-          </div>
-          <Button type="submit" disabled={isLoading} className="w-full">
-            {isLoading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-            {t.save}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
+    <div className="grid gap-8 md:grid-cols-2">
+      <Card>
+        <CardHeader><CardTitle>{t.changePassword}</CardTitle></CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">{t.oldPassword}</label>
+              <Input type="password" {...register("oldPassword", { required: true })} data-testid="input-old-password" />
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">{t.newPassword}</label>
+              <Input type="password" {...register("newPassword")} data-testid="input-new-password" />
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">{t.confirmPassword}</label>
+              <Input type="password" {...register("confirmPassword")} data-testid="input-confirm-password" />
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">{t.changeUsername}</label>
+              <Input {...register("newUsername")} placeholder={t.newUsername} data-testid="input-new-username" />
+            </div>
+            <Button type="submit" disabled={isLoading} className="w-full" data-testid="button-save-changes">
+              {isLoading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+              {t.save}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
