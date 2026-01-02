@@ -101,6 +101,7 @@ function EnrollmentsManager() {
             <div key={e.id} className="p-4 border rounded-lg flex justify-between items-center">
               <div>
                 <h3 className="font-bold text-lg">{e.name}</h3>
+                <p className="font-medium text-primary">{e.phoneNumber}</p>
                 <p className="text-muted-foreground">{e.location} • {e.experienceYears} years exp.</p>
                 <p className="text-xs text-muted-foreground mt-1">{new Date(e.createdAt!).toLocaleString()}</p>
               </div>

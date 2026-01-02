@@ -279,6 +279,7 @@ function NewsSection() {
 
 const enrollmentSchema = z.object({
   name: z.string().min(2, "Name is required"),
+  phoneNumber: z.string().min(9, "Phone number is required"),
   location: z.string().min(2, "Location is required"),
   experienceYears: z.string().transform(val => parseInt(val)),
 });
@@ -328,6 +329,15 @@ function EnrollmentDialog() {
               <Input {...form.register("name")} className="pl-10 rounded-xl bg-background/50" placeholder="John Doe" />
             </div>
             {form.formState.errors.name && <p className="text-xs text-destructive">{form.formState.errors.name.message}</p>}
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Phone Number</label>
+            <div className="relative">
+              <div className="absolute left-3 top-3 w-4 h-4 text-muted-foreground flex items-center justify-center font-bold text-xs">+</div>
+              <Input {...form.register("phoneNumber")} className="pl-10 rounded-xl bg-background/50" placeholder="998901234567" />
+            </div>
+            {form.formState.errors.phoneNumber && <p className="text-xs text-destructive">{form.formState.errors.phoneNumber.message}</p>}
           </div>
 
           <div className="space-y-2">

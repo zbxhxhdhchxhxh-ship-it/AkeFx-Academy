@@ -78,6 +78,7 @@ export const contentBlocks = pgTable("content_blocks", {
 export const enrollments = pgTable("enrollments", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
+  phoneNumber: text("phone_number").notNull(),
   location: text("location").notNull(),
   experienceYears: integer("experience_years").notNull(),
   status: text("status").default("new"), // new, contacted, enrolled
