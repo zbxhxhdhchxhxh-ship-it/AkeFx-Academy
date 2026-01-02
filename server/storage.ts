@@ -1,7 +1,7 @@
 import { 
   banners, news, partners, mentors, branches, socials, contentBlocks, enrollments, mentorRatings,
-  type InsertBanner, type InsertNews, type InsertPartner, type InsertMentor, 
-  type InsertBranch, type InsertSocial, type InsertContentBlock, type InsertEnrollment, type Banner
+  type Banner, type News, type Partner, type Mentor, 
+  type Branch, type Social, type ContentBlock, type Enrollment
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, sql } from "drizzle-orm";
@@ -9,42 +9,42 @@ import { eq, sql } from "drizzle-orm";
 export interface IStorage {
   // Banners
   getBanners(): Promise<Banner[]>;
-  createBanner(banner: InsertBanner): Promise<Banner>;
+  createBanner(banner: any): Promise<Banner>;
   deleteBanner(id: number): Promise<void>;
 
   // News
-  getNews(): Promise<any[]>;
-  createNews(item: InsertNews): Promise<any>;
+  getNews(): Promise<News[]>;
+  createNews(item: any): Promise<News>;
   deleteNews(id: number): Promise<void>;
 
   // Partners
-  getPartners(): Promise<any[]>;
-  createPartner(partner: InsertPartner): Promise<any>;
+  getPartners(): Promise<Partner[]>;
+  createPartner(partner: any): Promise<Partner>;
   deletePartner(id: number): Promise<void>;
 
   // Mentors
-  getMentors(): Promise<any[]>;
-  createMentor(mentor: InsertMentor): Promise<any>;
-  rateMentor(mentorId: number, rating: number): Promise<any>;
+  getMentors(): Promise<Mentor[]>;
+  createMentor(mentor: any): Promise<Mentor>;
+  rateMentor(mentorId: number, rating: number): Promise<Mentor>;
   deleteMentor(id: number): Promise<void>;
 
   // Branches
-  getBranches(): Promise<any[]>;
-  createBranch(branch: InsertBranch): Promise<any>;
+  getBranches(): Promise<Branch[]>;
+  createBranch(branch: any): Promise<Branch>;
   deleteBranch(id: number): Promise<void>;
 
   // Socials
-  getSocials(): Promise<any[]>;
-  createSocial(social: InsertSocial): Promise<any>;
+  getSocials(): Promise<Social[]>;
+  createSocial(social: any): Promise<Social>;
   deleteSocial(id: number): Promise<void>;
 
   // Content
-  getContent(key: string): Promise<any | undefined>;
-  updateContent(block: InsertContentBlock): Promise<any>;
+  getContent(key: string): Promise<ContentBlock | undefined>;
+  updateContent(block: any): Promise<ContentBlock>;
 
   // Enrollments
-  createEnrollment(enrollment: InsertEnrollment): Promise<any>;
-  getEnrollments(): Promise<any[]>;
+  createEnrollment(enrollment: any): Promise<Enrollment>;
+  getEnrollments(): Promise<Enrollment[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -52,7 +52,7 @@ export class DatabaseStorage implements IStorage {
   async getBanners() {
     return await db.select().from(banners).orderBy(banners.order);
   }
-  async createBanner(banner: InsertBanner) {
+  async createBanner(banner: any) {
     const [newItem] = await db.insert(banners).values(banner).returning();
     return newItem;
   }
@@ -64,7 +64,7 @@ export class DatabaseStorage implements IStorage {
   async getNews() {
     return await db.select().from(news).orderBy(sql`${news.createdAt} DESC`);
   }
-  async createNews(item: InsertNews) {
+  async createNews(item: any) {
     const [newItem] = await db.insert(news).values(item).returning();
     return newItem;
   }
@@ -76,7 +76,7 @@ export class DatabaseStorage implements IStorage {
   async getPartners() {
     return await db.select().from(partners);
   }
-  async createPartner(item: InsertPartner) {
+  async createPartner(item: any) {
     const [newItem] = await db.insert(partners).values(item).returning();
     return newItem;
   }
@@ -88,7 +88,7 @@ export class DatabaseStorage implements IStorage {
   async getMentors() {
     return await db.select().from(mentors);
   }
-  async createMentor(item: InsertMentor) {
+  async createMentor(item: any) {
     const [newItem] = await db.insert(mentors).values(item).returning();
     return newItem;
   }
@@ -119,7 +119,7 @@ export class DatabaseStorage implements IStorage {
   async getBranches() {
     return await db.select().from(branches);
   }
-  async createBranch(item: InsertBranch) {
+  async createBranch(item: any) {
     const [newItem] = await db.insert(branches).values(item).returning();
     return newItem;
   }
@@ -131,7 +131,7 @@ export class DatabaseStorage implements IStorage {
   async getSocials() {
     return await db.select().from(socials);
   }
-  async createSocial(item: InsertSocial) {
+  async createSocial(item: any) {
     const [newItem] = await db.insert(socials).values(item).returning();
     return newItem;
   }
@@ -144,7 +144,7 @@ export class DatabaseStorage implements IStorage {
     const [item] = await db.select().from(contentBlocks).where(eq(contentBlocks.key, key));
     return item;
   }
-  async updateContent(block: InsertContentBlock) {
+  async updateContent(block: any) {
     const [item] = await db.insert(contentBlocks)
       .values(block)
       .onConflictDoUpdate({ target: contentBlocks.key, set: { content: block.content } })
@@ -153,7 +153,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Enrollments
-  async createEnrollment(enrollment: InsertEnrollment) {
+  async createEnrollment(enrollment: any) {
     const [newItem] = await db.insert(enrollments).values(enrollment).returning();
     return newItem;
   }

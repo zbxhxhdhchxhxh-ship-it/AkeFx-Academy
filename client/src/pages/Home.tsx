@@ -284,7 +284,7 @@ const enrollmentSchema = z.object({
   experienceYears: z.string().transform(val => parseInt(val)),
 });
 
-type EnrollmentForm = z.infer<typeof enrollmentSchema>;
+type EnrollmentForm = z.input<typeof enrollmentSchema>;
 
 function EnrollmentDialog() {
   const { mutate, isPending } = useCreateEnrollment();
@@ -296,7 +296,7 @@ function EnrollmentDialog() {
   });
 
   const onSubmit = (data: EnrollmentForm) => {
-    mutate(data, {
+    mutate({ ...data, experienceYears: data.experienceYears.toString() } as any, {
       onSuccess: () => {
         toast({ title: "Application Sent!", description: "We will contact you shortly." });
         setOpen(false);
