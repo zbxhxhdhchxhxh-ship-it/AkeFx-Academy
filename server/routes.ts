@@ -139,6 +139,10 @@ export async function registerRoutes(
     const items = await storage.getEnrollments();
     res.json(items);
   }));
+  app.delete(api.enrollments.delete.path, asyncHandler(async (req, res) => {
+    await storage.deleteEnrollment(Number(req.params.id));
+    res.sendStatus(204);
+  }));
 
   // Seed Data
   await seedDatabase();

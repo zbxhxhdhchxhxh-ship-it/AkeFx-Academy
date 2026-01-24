@@ -70,7 +70,7 @@ export const socials = pgTable("socials", {
 // About Us content
 export const contentBlocks = pgTable("content_blocks", {
   id: serial("id").primaryKey(),
-  key: text("key").unique().notNull(), // e.g., 'about_us'
+  key: text("key").unique().notNull(), // e.g., 'about_us', 'site_name', 'site_logo'
   content: text("content").notNull(),
 });
 

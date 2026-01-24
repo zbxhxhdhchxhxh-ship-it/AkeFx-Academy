@@ -16,7 +16,7 @@ export const translations = {
     startLearning: "O'qishni boshlash",
     viewCourses: "Kurslarni ko'rish",
     trustedByLeaders: "Sohada etakchi kompaniyalar tomonidan ishonilargan",
-    aboutUs: "Biz haqida",
+    aboutUs: "Biz haqimizda",
     aboutDescription: "Biz texnologiyada eng yaxshi ta'limni berish uchun bag'ishlangan. Bizning maqsad - akademik bilim va sanoat talablarini o'rtasidagi bo'shliqni to'ldirish.",
     meetOurMentors: "Bizning mentorlari bilan tanishing",
     learnFromBest: "Sohada yaxshilaridan o'rganing",

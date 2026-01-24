@@ -158,6 +158,11 @@ export const api = {
       method: 'GET' as const,
       path: '/api/enrollments',
       responses: { 200: z.array(z.custom<typeof enrollments.$inferSelect>()) },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/enrollments/:id',
+      responses: { 204: z.void() },
     }
   }
 };

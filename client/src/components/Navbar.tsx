@@ -2,22 +2,42 @@ import { Link, useLocation } from "wouter";
 import { ThemeToggle } from "./ThemeToggle";
 import { LangToggle } from "./LangToggle";
 import { useAuth } from "@/hooks/use-auth";
+import { useContent } from "@/hooks/use-content";
 import { Button } from "@/components/ui/button";
-import { LogIn, Menu, X, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { LogIn, Menu, X, ShieldCheck, User } from "lucide-react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { AuthDialog } from "./AuthDialog";
+import { UserSettings } from "./UserSettings";
+import { getUserData } from "@/lib/user-storage";
 
 export function Navbar() {
   const [location] = useLocation();
   const { user, isAuthenticated, logout } = useAuth();
+  const { data: siteName } = useContent("site_name");
+  const { data: siteLogo } = useContent("site_logo");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [authDialogOpen, setAuthDialogOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [userAuth, setUserAuth] = useState(getUserData());
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const siteNameText = siteName?.content || "AkeFx Academy";
+  const logoUrl = siteLogo?.content;
+
+  // Monitor auth dialog close to refresh user data
+  useEffect(() => {
+    if (!authDialogOpen) {
+      setUserAuth(getUserData());
+    }
+  }, [authDialogOpen]);
 
   const links = [
     { href: "/", label: "Home" },
-    { href: "/#about", label: "About" },
+    { href: "/#about", label: "Biz haqimizda" },
     { href: "/#mentors", label: "Mentors" },
-    { href: "/#branches", label: "Branches" },
-    { href: "/#news", label: "News" },
+    { href: "/#branches", label: "Fillialarimiz" },
+    { href: "/#news", label: "Yangiliklar" },
   ];
 
   const handleScroll = (id: string) => {
@@ -36,8 +56,12 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 px-4 py-4 pointer-events-none">
       <div className="max-w-7xl mx-auto glass rounded-2xl px-6 py-3 flex items-center justify-between pointer-events-auto shadow-sm">
         <Link href="/" className="font-display font-bold text-2xl tracking-tighter hover:opacity-80 transition-opacity flex items-center gap-2">
-          <div className="w-8 h-8 bg-foreground rounded-lg"></div>
-          EDU.AI
+          {logoUrl ? (
+            <img src={logoUrl} alt="Logo" className="w-8 h-8 rounded-lg object-cover" />
+          ) : (
+            <div className="w-8 h-8 bg-foreground rounded-lg"></div>
+          )}
+          {siteNameText}
         </Link>
 
         {/* Desktop Nav */}
@@ -64,25 +88,22 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-4">
           <LangToggle />
           <ThemeToggle />
-          {isAuthenticated ? (
+          {userAuth?.isAuthenticated ? (
             <div className="flex items-center gap-2">
-              <Link href="/admin">
+              <button onClick={() => setSettingsOpen(true)}>
                 <Button variant="outline" size="sm" className="gap-2 rounded-full">
-                  <ShieldCheck className="w-4 h-4" />
-                  Admin
+                  <User className="w-4 h-4" />
+                  {userAuth.name}
                 </Button>
-              </Link>
-              <Button variant="ghost" size="sm" onClick={() => logout()}>
-                Logout
-              </Button>
+              </button>
             </div>
           ) : (
-            <Link href="/api/login">
+            <button onClick={() => setAuthDialogOpen(true)}>
               <Button size="sm" className="rounded-full gap-2 px-6">
                 <LogIn className="w-4 h-4" />
                 Login
               </Button>
-            </Link>
+            </button>
           )}
         </div>
 
@@ -127,19 +148,42 @@ export function Navbar() {
                 <ThemeToggle />
                 <LangToggle />
               </div>
-              {isAuthenticated ? (
-                <Link href="/admin">
-                  <Button size="sm" className="rounded-full">Admin Panel</Button>
-                </Link>
+              {userAuth?.isAuthenticated ? (
+                <button onClick={() => setSettingsOpen(true)} className="w-full">
+                  <Button size="sm" className="rounded-full w-full gap-2">
+                    <User className="w-4 h-4" />
+                    {userAuth.name}
+                  </Button>
+                </button>
               ) : (
-                <Link href="/api/login">
+                <button onClick={() => setAuthDialogOpen(true)}>
                   <Button size="sm" className="rounded-full w-full">Login</Button>
-                </Link>
+                </button>
               )}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+      <AuthDialog 
+        open={authDialogOpen} 
+        onOpenChange={setAuthDialogOpen}
+        onSignupSuccess={() => {
+          setUserAuth(getUserData());
+          setRefreshKey(prev => prev + 1);
+        }}
+        onLoginSuccess={() => {
+          setUserAuth(getUserData());
+          setRefreshKey(prev => prev + 1);
+        }}
+      />
+      <UserSettings 
+        open={settingsOpen} 
+        onOpenChange={setSettingsOpen}
+        onLogout={() => {
+          setUserAuth(null);
+          setRefreshKey(prev => prev + 1);
+        }}
+      />
     </nav>
   );
 }

@@ -316,3 +316,15 @@ export function useCreateEnrollment() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: [api.enrollments.list.path] }),
   });
 }
+
+export function useDeleteEnrollment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: number) => {
+      const url = buildUrl(api.enrollments.delete.path, { id });
+      const res = await fetch(url, { method: "DELETE" });
+      if (!res.ok) throw new Error("Failed to delete enrollment");
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: [api.enrollments.list.path] }),
+  });
+}

@@ -45,6 +45,7 @@ export interface IStorage {
   // Enrollments
   createEnrollment(enrollment: any): Promise<Enrollment>;
   getEnrollments(): Promise<Enrollment[]>;
+  deleteEnrollment(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -159,6 +160,9 @@ export class DatabaseStorage implements IStorage {
   }
   async getEnrollments() {
     return await db.select().from(enrollments).orderBy(sql`${enrollments.createdAt} DESC`);
+  }
+  async deleteEnrollment(id: number) {
+    await db.delete(enrollments).where(eq(enrollments.id, id));
   }
 }
 

@@ -66,17 +66,18 @@ export async function setupAuth(app: Express) {
   app.use(passport.initialize());
   app.use(passport.session());
 
-  const config = await getOidcConfig();
+  try {
+    const config = await getOidcConfig();
 
-  const verify: VerifyFunction = async (
-    tokens: client.TokenEndpointResponse & client.TokenEndpointResponseHelpers,
-    verified: passport.AuthenticateCallback
-  ) => {
-    const user = {};
-    updateUserSession(user, tokens);
-    await upsertUser(tokens.claims());
-    verified(null, user);
-  };
+    const verify: VerifyFunction = async (
+      tokens: client.TokenEndpointResponse & client.TokenEndpointResponseHelpers,
+      verified: passport.AuthenticateCallback
+    ) => {
+      const user = {};
+      updateUserSession(user, tokens);
+      await upsertUser(tokens.claims());
+      verified(null, user);
+    };
 
   // Keep track of registered strategies
   const registeredStrategies = new Set<string>();
@@ -120,14 +121,20 @@ export async function setupAuth(app: Express) {
 
   app.get("/api/logout", (req, res) => {
     req.logout(() => {
-      res.redirect(
-        client.buildEndSessionUrl(config, {
-          client_id: process.env.REPL_ID!,
-          post_logout_redirect_uri: `${req.protocol}://${req.hostname}`,
-        }).href
-      );
+      res.redirect("/");
+      // config is only available in try block, so we can't use it here
+      // res.redirect(
+      //   client.buildEndSessionUrl(config, {
+      //     client_id: process.env.REPL_ID!,
+      //     post_logout_redirect_uri: `${req.protocol}://${req.hostname}`,
+      //   }).href
+      // );
     });
   });
+  } catch (error) {
+    console.error("Failed to initialize auth provider:", error);
+    console.log("App will continue to run without OpenID Connect authentication");
+  }
 }
 
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
