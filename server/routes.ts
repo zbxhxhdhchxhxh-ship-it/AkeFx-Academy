@@ -144,6 +144,25 @@ export async function registerRoutes(
     res.sendStatus(204);
   }));
 
+  // Students
+  app.get(api.students.list.path, asyncHandler(async (req, res) => {
+    const items = await storage.getStudents();
+    res.json(items);
+  }));
+  app.post(api.students.create.path, asyncHandler(async (req, res) => {
+    const input = api.students.create.input.parse(req.body);
+    const item = await storage.createStudent(input);
+    res.status(201).json(item);
+  }));
+  app.delete(api.students.delete.path, asyncHandler(async (req, res) => {
+    await storage.deleteStudent(Number(req.params.id));
+    res.sendStatus(204);
+  }));
+  app.get(api.students.stats.path, asyncHandler(async (req, res) => {
+    const stats = await storage.getStudentStats();
+    res.json(stats);
+  }));
+
   // Seed Data
   await seedDatabase();
 

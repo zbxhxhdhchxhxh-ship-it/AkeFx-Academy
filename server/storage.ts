@@ -1,7 +1,7 @@
 import { 
-  banners, news, partners, mentors, branches, socials, contentBlocks, enrollments, mentorRatings,
+  banners, news, partners, mentors, branches, socials, contentBlocks, enrollments, mentorRatings, students,
   type Banner, type News, type Partner, type Mentor, 
-  type Branch, type Social, type ContentBlock, type Enrollment
+  type Branch, type Social, type ContentBlock, type Enrollment, type Student
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, sql } from "drizzle-orm";
@@ -46,6 +46,12 @@ export interface IStorage {
   createEnrollment(enrollment: any): Promise<Enrollment>;
   getEnrollments(): Promise<Enrollment[]>;
   deleteEnrollment(id: number): Promise<void>;
+
+  // Students
+  getStudents(): Promise<Student[]>;
+  createStudent(student: any): Promise<Student>;
+  deleteStudent(id: number): Promise<void>;
+  getStudentStats(): Promise<{ totalAmount: number; totalMonths: number; studentCount: number }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -163,6 +169,31 @@ export class DatabaseStorage implements IStorage {
   }
   async deleteEnrollment(id: number) {
     await db.delete(enrollments).where(eq(enrollments.id, id));
+  }
+
+  // Students
+  async getStudents() {
+    return await db.select().from(students).orderBy(sql`${students.registeredAt} DESC`);
+  }
+  async createStudent(student: any) {
+    const [newItem] = await db.insert(students).values(student).returning();
+    return newItem;
+  }
+  async deleteStudent(id: number) {
+    await db.delete(students).where(eq(students.id, id));
+  }
+  async getStudentStats() {
+    const result = await db.select({
+      totalAmount: sql`SUM(${students.amountPaid})`.as('totalAmount'),
+      totalMonths: sql`SUM(${students.monthsPaid})`.as('totalMonths'),
+      studentCount: sql`COUNT(*)`.as('studentCount'),
+    }).from(students);
+    
+    return {
+      totalAmount: Number(result[0]?.totalAmount || 0),
+      totalMonths: Number(result[0]?.totalMonths || 0),
+      studentCount: Number(result[0]?.studentCount || 0),
+    };
   }
 }
 

@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/hooks/use-language";
 import Home from "@/pages/Home";
 import Admin from "@/pages/Admin";
+import Report from "@/pages/Report";
 import Login from "@/pages/Login";
 import NotFound from "@/pages/not-found";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/login" component={Login} />
       <Route path="/admin" component={ProtectedRoute} />
+      <Route path="/hisobot" component={ProtectedRoute} />
       <Route component={NotFound} />
     </Switch>
   );

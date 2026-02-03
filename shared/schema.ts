@@ -85,6 +85,19 @@ export const enrollments = pgTable("enrollments", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Students (for payment tracking)
+export const students = pgTable("students", {
+  id: serial("id").primaryKey(),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  patronymic: text("patronymic").notNull(),
+  birthDate: text("birth_date").notNull(), // Format: YYYY-MM-DD
+  amountPaid: integer("amount_paid").notNull(), // in dollars
+  monthsPaid: integer("months_paid").notNull(), // number of months
+  registeredAt: timestamp("registered_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Schemas
 export const insertBannerSchema = createInsertSchema(banners).omit({ id: true, createdAt: true });
 export const insertNewsSchema = createInsertSchema(news).omit({ id: true, createdAt: true });
@@ -94,6 +107,7 @@ export const insertBranchSchema = createInsertSchema(branches).omit({ id: true }
 export const insertSocialSchema = createInsertSchema(socials).omit({ id: true });
 export const insertContentBlockSchema = createInsertSchema(contentBlocks).omit({ id: true });
 export const insertEnrollmentSchema = createInsertSchema(enrollments).omit({ id: true, createdAt: true, status: true });
+export const insertStudentSchema = createInsertSchema(students).omit({ id: true, registeredAt: true, updatedAt: true });
 export const rateMentorSchema = z.object({ rating: z.number().min(1).max(5) });
 
 // Types
@@ -105,3 +119,4 @@ export type Branch = typeof branches.$inferSelect;
 export type Social = typeof socials.$inferSelect;
 export type ContentBlock = typeof contentBlocks.$inferSelect;
 export type Enrollment = typeof enrollments.$inferSelect;
+export type Student = typeof students.$inferSelect;

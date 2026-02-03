@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { 
   insertBannerSchema, insertNewsSchema, insertPartnerSchema, 
   insertMentorSchema, insertBranchSchema, insertSocialSchema, 
-  insertContentBlockSchema, insertEnrollmentSchema, rateMentorSchema,
-  banners, news, partners, mentors, branches, socials, contentBlocks, enrollments
+  insertContentBlockSchema, insertEnrollmentSchema, insertStudentSchema, rateMentorSchema,
+  banners, news, partners, mentors, branches, socials, contentBlocks, enrollments, students
 } from './schema';
 
 export const errorSchemas = {
@@ -163,6 +163,29 @@ export const api = {
       method: 'DELETE' as const,
       path: '/api/enrollments/:id',
       responses: { 204: z.void() },
+    }
+  },
+  students: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/students',
+      responses: { 200: z.array(z.custom<typeof students.$inferSelect>()) },
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/api/students',
+      input: insertStudentSchema,
+      responses: { 201: z.custom<typeof students.$inferSelect>() },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/students/:id',
+      responses: { 204: z.void() },
+    },
+    stats: {
+      method: 'GET' as const,
+      path: '/api/students/stats',
+      responses: { 200: z.object({ totalAmount: z.number(), totalMonths: z.number(), studentCount: z.number() }) },
     }
   }
 };
