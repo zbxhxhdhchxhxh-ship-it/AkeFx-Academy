@@ -5,6 +5,7 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, sql } from "drizzle-orm";
+import { sendTelegramMessage, formatEnrollmentNotification } from "./telegram";
 
 export interface IStorage {
   // Banners
@@ -162,6 +163,20 @@ export class DatabaseStorage implements IStorage {
   // Enrollments
   async createEnrollment(enrollment: any) {
     const [newItem] = await db.insert(enrollments).values(enrollment).returning();
+    
+    // Send Telegram notification
+    try {
+      const message = formatEnrollmentNotification(
+        newItem.name,
+        newItem.phoneNumber,
+        newItem.courseTitle
+      );
+      await sendTelegramMessage(message);
+    } catch (error) {
+      console.error("Failed to send Telegram notification:", error);
+      // Don't throw error - let the enrollment still be created
+    }
+    
     return newItem;
   }
   async getEnrollments() {

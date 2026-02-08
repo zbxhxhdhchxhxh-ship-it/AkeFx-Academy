@@ -6,6 +6,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useLanguage } from "@/hooks/use-language";
 import { Plus, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 
@@ -119,14 +120,29 @@ export function Report() {
 
   const handleAddStudent = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validation
+    if (!form.firstName.trim() || !form.lastName.trim() || !form.patronymic.trim() || !form.birthDate || !form.amountPaid || !form.monthsPaid) {
+      console.error("All fields are required");
+      return;
+    }
+
+    const amountPaid = parseInt(form.amountPaid, 10);
+    const monthsPaid = parseInt(form.monthsPaid, 10);
+
+    if (isNaN(amountPaid) || isNaN(monthsPaid) || amountPaid < 0 || monthsPaid < 0) {
+      console.error("Invalid amount or months");
+      return;
+    }
+
     try {
       await addMutation.mutateAsync({
         firstName: form.firstName,
         lastName: form.lastName,
         patronymic: form.patronymic,
         birthDate: form.birthDate,
-        amountPaid: parseInt(form.amountPaid),
-        monthsPaid: parseInt(form.monthsPaid),
+        amountPaid: amountPaid,
+        monthsPaid: monthsPaid,
       });
       setForm({
         firstName: "",
@@ -271,15 +287,20 @@ export function Report() {
                   </div>
                   <div>
                     <Label htmlFor="monthsPaid">{t.monthsPaid}</Label>
-                    <Input
-                      id="monthsPaid"
-                      type="number"
-                      min="0"
+                    <Select
                       value={form.monthsPaid}
-                      onChange={(e) => setForm({ ...form, monthsPaid: e.target.value })}
-                      required
-                      className="mt-1"
-                    />
+                      onValueChange={(value) => setForm({ ...form, monthsPaid: value })}
+                    >
+                      <SelectTrigger id="monthsPaid" className="mt-1">
+                        <SelectValue placeholder="Select months" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="1">1 {t.totalMonths}</SelectItem>
+                        <SelectItem value="3">3 {t.totalMonths}</SelectItem>
+                        <SelectItem value="6">6 {t.totalMonths}</SelectItem>
+                        <SelectItem value="12">12 {t.totalMonths}</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                   <div className="flex gap-2 pt-4">
                     <Button
