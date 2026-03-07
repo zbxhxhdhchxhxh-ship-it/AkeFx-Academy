@@ -8,22 +8,24 @@ export const translations = {
     branches: "Filiallar",
     news: "Yangiliklar",
     logout: "Chiqish",
-    
+
     // Hero Section
     enrolling: "Shunday ko'zlash uchun ro'yxatdan o'tish",
     masterTech: "Tekhnologiya kelajagini o'zlashtiring",
-    heroDescription: "Eng ilg'or o'quv markaziga qo'shiling. Tajribali mentorlar, yangi o'quv dasturi va sizi oldinga suradigan hamjamiyat.",
+    heroDescription:
+      "Eng ilg'or o'quv markaziga qo'shiling. Tajribali mentorlar, yangi o'quv dasturi va sizi oldinga suradigan hamjamiyat.",
     startLearning: "O'qishni boshlash",
     viewCourses: "Kurslarni ko'rish",
     trustedByLeaders: "Sohada etakchi kompaniyalar tomonidan ishonilargan",
     aboutUs: "Biz haqimizda",
-    aboutDescription: "Biz texnologiyada eng yaxshi ta'limni berish uchun bag'ishlangan. Bizning maqsad - akademik bilim va sanoat talablarini o'rtasidagi bo'shliqni to'ldirish.",
+    aboutDescription:
+      "Biz texnologiyada eng yaxshi ta'limni berish uchun bag'ishlangan. Bizning maqsad - akademik bilim va sanoat talablarini o'rtasidagi bo'shliqni to'ldirish.",
     meetOurMentors: "Bizning mentorlari bilan tanishing",
     learnFromBest: "Sohada yaxshilaridan o'rganing",
     ourCampuses: "Bizning filiallarimiz",
     rating: "Reyting",
     admin: "Admin Panel",
-    
+
     // Auth
     login: "Kirish",
     password: "Parol",
@@ -32,7 +34,7 @@ export const translations = {
     enterUsername: "Foydalanuvchi nomini kiriting",
     invalidCredentials: "Noto'g'ri foydalanuvchi nomi yoki parol",
     loginFailed: "Kirishda xato yuz berdi",
-    
+
     // Admin Panel
     adminPanel: "Admin Panel",
     viewSite: "Saytni ko'rish",
@@ -51,7 +53,7 @@ export const translations = {
     usernameChanged: "Foydalanuvchi nomi o'zgartirildi",
     passwordChangeFailed: "Parolni o'zgartirishda xato yuz berdi",
     usernameChangeFailed: "Foydalanuvchi nomini o'zgartirishda xato yuz berdi",
-    
+
     // Common
     save: "Saqlash",
     cancel: "Bekor qilish",
@@ -70,22 +72,24 @@ export const translations = {
     branches: "Филиалы",
     news: "Новости",
     logout: "Выход",
-    
+
     // Hero Section
     enrolling: "Набор на осень 2024",
     masterTech: "Освойте будущее технологий",
-    heroDescription: "Присоединитесь к самому передовому учебному центру. Опытные наставники, современная программа обучения и сообщество, которое движет вас вперед.",
+    heroDescription:
+      "Присоединитесь к самому передовому учебному центру. Опытные наставники, современная программа обучения и сообщество, которое движет вас вперед.",
     startLearning: "Начать обучение",
     viewCourses: "Просмотреть курсы",
     trustedByLeaders: "Пользуется доверием лидеров отрасли",
     aboutUs: "О нас",
-    aboutDescription: "Мы посвящены предоставлению лучшего образования в технологиях. Наша миссия - преодолеть разрыв между академическими знаниями и требованиями промышленности.",
+    aboutDescription:
+      "Мы посвящены предоставлению лучшего образования в технологиях. Наша миссия - преодолеть разрыв между академическими знаниями и требованиями промышленности.",
     meetOurMentors: "Встретьте наших наставников",
     learnFromBest: "Учитесь у лучших в отрасли",
     ourCampuses: "Наши кампусы",
     rating: "Рейтинг",
     admin: "Панель администратора",
-    
+
     // Auth
     login: "Вход",
     password: "Пароль",
@@ -94,7 +98,7 @@ export const translations = {
     enterUsername: "Введите имя пользователя",
     invalidCredentials: "Неверное имя пользователя или пароль",
     loginFailed: "Ошибка при входе",
-    
+
     // Admin Panel
     adminPanel: "Панель администратора",
     viewSite: "Просмотр сайта",
@@ -113,7 +117,7 @@ export const translations = {
     usernameChanged: "Имя пользователя изменено",
     passwordChangeFailed: "Ошибка при изменении пароля",
     usernameChangeFailed: "Ошибка при изменении имени пользователя",
-    
+
     // Common
     save: "Сохранить",
     cancel: "Отмена",
@@ -132,22 +136,24 @@ export const translations = {
     branches: "Branches",
     news: "News",
     logout: "Logout",
-    
+
     // Hero Section
     enrolling: "Enrolling for Fall 2024",
     masterTech: "Master the Future of Tech",
-    heroDescription: "Join the most advanced training center. Expert mentors, cutting-edge curriculum, and a community that pushes you forward.",
+    heroDescription:
+      "Join the most advanced training center. Expert mentors, cutting-edge curriculum, and a community that pushes you forward.",
     startLearning: "Start Learning",
     viewCourses: "View Courses",
     trustedByLeaders: "Trusted by Industry Leaders",
     aboutUs: "About Us",
-    aboutDescription: "We are dedicated to providing the best education in technology. Our mission is to bridge the gap between academic knowledge and industry requirements.",
+    aboutDescription:
+      "We are dedicated to providing the best education in technology. Our mission is to bridge the gap between academic knowledge and industry requirements.",
     meetOurMentors: "Meet Our Mentors",
     learnFromBest: "Learn from the best in the industry",
     ourCampuses: "Our Campuses",
     rating: "Rating",
     admin: "Admin Panel",
-    
+
     // Auth
     login: "Login",
     password: "Password",
@@ -156,7 +162,7 @@ export const translations = {
     enterUsername: "Enter username",
     invalidCredentials: "Invalid username or password",
     loginFailed: "Login failed",
-    
+
     // Admin Panel
     adminPanel: "Admin Panel",
     viewSite: "View Site",
@@ -175,7 +181,7 @@ export const translations = {
     usernameChanged: "Username changed",
     passwordChangeFailed: "Failed to change password",
     usernameChangeFailed: "Failed to change username",
-    
+
     // Common
     save: "Save",
     cancel: "Cancel",
@@ -188,4 +194,4 @@ export const translations = {
 };
 
 export type Language = keyof typeof translations;
-export type Translations = typeof translations[Language];
+export type Translations = (typeof translations)[Language];
