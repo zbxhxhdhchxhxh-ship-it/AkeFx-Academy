@@ -38,7 +38,6 @@ export const translations = {
     viewSite: "Saytni ko'rish",
     applications: "Ariza",
     banners: "Bannerlar",
-    news: "Yangiliklar",
     content: "Kontentni tahrirlash",
     socials: "Ijtimoiy Tarmoqlar",
     partners: "Hamkorlar",
