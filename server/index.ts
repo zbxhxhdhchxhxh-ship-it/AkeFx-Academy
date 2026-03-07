@@ -60,6 +60,11 @@ app.use((req, res, next) => {
   next();
 });
 
+// Health check endpoint for Render
+app.get("/healthz", (_req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
 (async () => {
   await registerRoutes(httpServer, app);
 
