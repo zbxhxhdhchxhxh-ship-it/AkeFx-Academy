@@ -9,7 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 
 interface AdminProtectedRouteProps {
   children: React.ReactNode;
-} 
+}
 
 export function AdminProtectedRoute({ children }: AdminProtectedRouteProps) {
   const [isOpen, setIsOpen] = useState(false);
