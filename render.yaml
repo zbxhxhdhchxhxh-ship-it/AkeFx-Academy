@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: akefx-academy
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        scope: build
+      - key: DATABASE_URL
+        scope: runtime
+      - key: SESSION_SECRET
+        scope: runtime
+      - key: TELEGRAM_BOT_TOKEN
+        scope: runtime
+      - key: TELEGRAM_CHAT_ID
+        scope: runtime
+
+databases:
+  - name: akefx-db
+    ipWhitelist: []
